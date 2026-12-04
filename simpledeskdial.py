@@ -63,7 +63,7 @@ def load_config():
     cfg = dict(DEFAULT_CONFIG)
     if os.path.exists(CONFIG_PATH):
         try:
-            with open(CONFIG_PATH, encoding="utf-8") as f:
+            with open(CONFIG_PATH, encoding="utf-8-sig") as f:
                 cfg.update(json.load(f))
         except Exception:
             pass
@@ -175,7 +175,7 @@ def _client():
     if not os.path.exists(CLIENT_SECRET_PATH):
         raise FileNotFoundError(
             "Manca client_secret.json.\nCopialo in:\n" + CLIENT_SECRET_PATH)
-    with open(CLIENT_SECRET_PATH, encoding="utf-8") as f:
+    with open(CLIENT_SECRET_PATH, encoding="utf-8-sig") as f:
         data = json.load(f)
     c = data.get("installed") or data.get("web") or {}
     if not c.get("client_id"):
@@ -191,7 +191,7 @@ def _salva_token(tok):
 def _carica_token():
     if os.path.exists(TOKEN_PATH):
         try:
-            with open(TOKEN_PATH, encoding="utf-8") as f:
+            with open(TOKEN_PATH, encoding="utf-8-sig") as f:
                 return json.load(f)
         except Exception:
             pass
@@ -341,7 +341,7 @@ def scarica_contatti():
 def carica_cache():
     if os.path.exists(CACHE_PATH):
         try:
-            with open(CACHE_PATH, encoding="utf-8") as f:
+            with open(CACHE_PATH, encoding="utf-8-sig") as f:
                 return json.load(f)
         except Exception:
             pass
