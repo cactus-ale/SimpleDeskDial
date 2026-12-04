@@ -1,0 +1,10 @@
+.venv/
+build/
+dist/
+__pycache__/
+*.spec
+# dati personali: mai nel repo
+client_secret*.json
+google_token.json
+contatti_cache.json
+config.json
