@@ -29,6 +29,7 @@ try:
 except Exception:  # keyring non disponibile: password nel file di config
     keyring = None
 
+__version__ = "0.1.0"
 APP_NAME = "SimpleDeskDial"
 KEYRING_SERVICE = "SimpleDeskDial-telefono"
 SCOPES = ["https://www.googleapis.com/auth/contacts.readonly"]
@@ -403,7 +404,7 @@ class Impostazioni(tk.Toplevel):
                         variable=self.https).grid(row=r, column=0, columnspan=2, sticky="w")
         ttk.Checkbutton(frm, text="Converti + internazionale in 00",
                         variable=self.plus).grid(row=r + 1, column=0, columnspan=2, sticky="w")
-        ttk.Label(frm, text="File Google client_secret.json in:\n" + CLIENT_SECRET_PATH,
+        ttk.Label(frm, text=f"SimpleDeskDial {__version__}  ·  File Google client_secret.json in:\n" + CLIENT_SECRET_PATH,
                   foreground="#666").grid(row=r + 2, column=0, columnspan=2, sticky="w", pady=(8, 4))
 
         bts = ttk.Frame(frm)

@@ -1,71 +1,81 @@
 # SimpleDeskDial
 
-App Windows per chiamare dal PC con il telefono IP della scrivania, usando la rubrica dei contatti Google.
-Scrivi un nome, un'azienda o un numero e premi Invio (o fai doppio clic): il telefono compone in vivavoce, e tu alzi la cornetta.
+**English** · [Italiano](README.it.md)
+
+A small Windows app to place calls from your PC through the IP phone on your desk, using your Google Contacts as the phone book.
+Type a name, a company or a number and press Enter (or double-click): the phone dials in speakerphone mode and you pick up the handset.
 
 <p>
-  <img src="docs/rubrica.png" alt="Rubrica con i contatti Google" width="45%">
-  <img src="docs/ricerca.png" alt="Ricerca di un contatto" width="45%">
+  <img src="docs/rubrica.png" alt="Phone book with Google Contacts" width="45%">
+  <img src="docs/ricerca.png" alt="Searching for a contact" width="45%">
 </p>
-<sub>Screenshot con contatti di esempio.</sub>
+<sub>Screenshots with sample contacts. The user interface is currently in Italian.</sub>
 
-**Telefoni supportati:** Snom, tramite il comando HTTP `command.htm`. Testata sullo Snom 710 con FreePBX; gli altri modelli Snom con la stessa interfaccia dovrebbero funzionare, ma non sono stati provati.
+**Supported phones:** Snom, through its HTTP `command.htm` interface. Tested on a Snom 710 with FreePBX; other Snom models with the same interface should work but have not been tested.
 
-## 1. Compilare l'app
+## 1. Install
 
-1. Installa Python 3.10 o successivo da python.org, spuntando **Add python.exe to PATH**.
-2. Fai doppio clic su `build.bat`.
-3. L'eseguibile si trova in `dist\SimpleDeskDial.exe`. Puoi copiarlo dove vuoi e aggiungere un collegamento al menu Start o alla barra.
+**Easiest:** download `SimpleDeskDial.exe` from the [Releases](https://github.com/cactus-ale/SimpleDeskDial/releases) page and run it. Nothing to install. Windows SmartScreen may warn that the app is unsigned: click **More info → Run anyway**.
 
-Se vuoi solo provarla senza compilare: `pip install -r requirements.txt` e poi `python snom_dialer.py`.
+**Or build from source:**
 
-## 2. Impostare il telefono
+1. Install Python 3.10 or later from python.org, ticking **Add python.exe to PATH**.
+2. Double-click `build.bat`.
+3. The executable is in `dist\SimpleDeskDial.exe`. Copy it anywhere and pin it to Start or the taskbar.
 
-Al primo avvio si apre **Impostazioni**:
+To run it without building: `pip install -r requirements.txt`, then `python simpledeskdial.py`.
 
-- **IP telefono Snom**: per esempio `192.168.1.50`.
-- **Utente/Password web Snom**: quelli dell'interfaccia web del telefono. La password viene salvata nel Gestore credenziali di Windows, non in chiaro.
-- **Identità in uscita** (facoltativo): serve se il telefono ha più account SIP, per esempio `201@192.168.1.10`. Se lo lasci vuoto, il telefono usa l'identità predefinita.
-- **Prefisso da togliere**: `+39`. I numeri italiani della rubrica arrivano al centralino senza prefisso, gli altri `+` diventano `00`.
-- **Prefisso linea**: solo se FreePBX richiede uno `0` per uscire.
+## 2. Set up the phone
 
-Premi **Prova telefono**. Se compare "accesso negato", controlla le credenziali. Se compare "non raggiungibile", controlla l'IP o se il telefono accetta HTTP/HTTPS.
+On first start the **Impostazioni** (Settings) window opens:
 
-## 3. Collegare i contatti Google (una volta sola, circa 10 minuti)
-
-1. Vai su https://console.cloud.google.com e crea un progetto, per esempio "SimpleDeskDial".
-2. Apri **API e servizi → Libreria**, cerca **People API** e premi **Abilita**.
-3. Apri **API e servizi → Schermata consenso OAuth** (oppure "Google Auth Platform"):
-   - tipo **Esterno**, nome app "SimpleDeskDial", inserisci la tua email;
-   - in **Utenti di test** aggiungi il tuo indirizzo Gmail.
-4. Apri **Credenziali → Crea credenziali → ID client OAuth**, scegli il tipo **App desktop** e premi **Crea**. Poi scarica il JSON.
-5. Rinomina il file in `client_secret.json` e copialo in `%APPDATA%\SimpleDeskDial\`. Il pulsante **Apri cartella** nelle Impostazioni ti porta direttamente lì.
-6. Nell'app premi **Aggiorna contatti** (o F5). Si apre il browser: accedi e concedi l'accesso in sola lettura ai contatti. Google mostrerà l'avviso "app non verificata": è normale, perché l'app è tua. Clicca **Avanzate → Vai a SimpleDeskDial**.
-
-I contatti vengono salvati in locale, così l'app funziona anche offline. Premi F5 quando aggiungi nuovi contatti su Google.
-
-Nota: finché l'app OAuth resta in modalità "Test", Google può chiederti di riaccedere ogni 7 giorni. Per evitarlo, nella schermata di consenso premi **Pubblica app**. Per l'uso personale con il solo scope dei contatti non serve la verifica.
-
-## Uso
-
-| Tasto | Azione |
+| Field | Meaning |
 |---|---|
-| Scrivi nel campo | filtra per nome, azienda o cifre del numero |
-| Invio | chiama il primo risultato, oppure il numero digitato |
-| ↓ | entra nella lista per scegliere un contatto |
-| Doppio clic | chiama il contatto |
-| Esc | svuota la ricerca |
-| Ctrl+F | torna alla ricerca |
-| F5 | aggiorna i contatti Google |
-| Riaggancia | chiude la chiamata sul telefono |
+| IP telefono Snom | the phone's IP address, e.g. `192.168.1.50` |
+| Utente / Password web Snom | the phone's web interface login. The password is stored in Windows Credential Manager, not in plain text |
+| Identità in uscita (optional) | outgoing identity if the phone has several SIP accounts, e.g. `201@192.168.1.10` |
+| Prefisso da togliere | country prefix stripped from numbers, default `+39` (Italy). Set your own, e.g. `+44`, or leave empty. Other `+` prefixes become `00` |
+| Prefisso linea (optional) | a prefix your PBX needs to get an outside line, e.g. `0` |
 
-## File
+Click **Prova telefono** to test. "Accesso negato" means wrong credentials; "non raggiungibile" means wrong IP or the phone does not accept HTTP/HTTPS.
 
-Tutto si trova in `%APPDATA%\SimpleDeskDial\`: `config.json`, `client_secret.json`, `google_token.json` e `contatti_cache.json`.
+## 3. Connect Google Contacts (once, about 10 minutes)
 
-## Licenza
+1. Go to https://console.cloud.google.com and create a project, e.g. "SimpleDeskDial".
+2. **APIs & Services → Library**: find **People API** and click **Enable**.
+3. **APIs & Services → OAuth consent screen** (or "Google Auth Platform"):
+   - user type **External**, app name "SimpleDeskDial", your email;
+   - under **Test users** add your Gmail address.
+4. **Credentials → Create credentials → OAuth client ID**, type **Desktop app**, then download the JSON.
+5. Rename it to `client_secret.json` and put it in `%APPDATA%\SimpleDeskDial\`. The **Apri cartella** button in Settings opens that folder.
+6. In the app press **Aggiorna contatti** (or F5). A browser opens: sign in and allow read-only access to your contacts. Google will show an "unverified app" warning; that is expected, because the app is your own. Click **Advanced → Go to SimpleDeskDial**.
 
-Distribuito con licenza [Mozilla Public License 2.0](LICENSE).
-Puoi usarlo, modificarlo e includerlo anche in progetti chiusi. Le modifiche ai file di SimpleDeskDial vanno però ridistribuite con la stessa licenza.
+Contacts are cached locally, so search works offline. Press F5 after adding contacts in Google.
 
-Snom è un marchio di Snom Technology GmbH. Questo progetto è indipendente e non è affiliato né approvato da Snom.
+While the OAuth app is in "Testing" mode Google may ask you to sign in again every 7 days. To avoid that, click **Publish app** on the consent screen. For personal use with only the contacts scope no verification is needed.
+
+The app talks only to your phone and to Google. Your Google client secret, token, contacts and settings stay on your PC.
+
+## Usage
+
+| Key | Action |
+|---|---|
+| Type in the box | filter by name, company or digits of the number |
+| Enter | call the first result, or the number you typed |
+| ↓ | move into the list to pick a contact |
+| Double-click | call the contact |
+| Esc | clear the search |
+| Ctrl+F | back to the search box |
+| F5 | refresh Google Contacts |
+| Riaggancia | hang up on the phone |
+
+## Files
+
+Everything is in `%APPDATA%\SimpleDeskDial\`: `config.json`, `client_secret.json`, `google_token.json` and `contatti_cache.json`.
+
+## License
+
+Released under the [Mozilla Public License 2.0](LICENSE).
+You may use it, modify it and include it in closed-source projects, but changes to SimpleDeskDial's own files must be shared under the same license.
+
+Snom is a trademark of Snom Technology GmbH. This project is independent and not affiliated with or endorsed by Snom.
