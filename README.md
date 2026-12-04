@@ -3,7 +3,7 @@
 App Windows per chiamare dal PC con il telefono IP della scrivania, usando la rubrica dei contatti Google.
 Scrivi un nome, un'azienda o un numero e premi Invio (o fai doppio clic): il telefono compone in vivavoce, e tu alzi la cornetta.
 
-**Telefoni supportati:** Snom, tramite il comando HTTP `command.htm`. L'app è sviluppata sullo Snom 710; gli altri modelli Snom con la stessa interfaccia dovrebbero funzionare, ma non sono stati provati.
+**Telefoni supportati:** Snom, tramite il comando HTTP `command.htm`. Testata sullo Snom 710 con FreePBX; gli altri modelli Snom con la stessa interfaccia dovrebbero funzionare, ma non sono stati provati.
 
 ## 1. Compilare l'app
 

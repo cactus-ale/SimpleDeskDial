@@ -5,7 +5,7 @@
 
 """
 SimpleDeskDial - click-to-dial dal PC per telefoni IP da scrivania, con rubrica Google.
-Oggi supporta i telefoni Snom (sviluppato per lo Snom 710).
+Oggi supporta i telefoni Snom (testato sullo Snom 710).
 
 Il PC invia il comando HTTP  /command.htm?number=...  al telefono,
 che compone il numero in vivavoce (si risponde alzando la cornetta).
