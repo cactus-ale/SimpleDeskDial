@@ -7,7 +7,7 @@ Scrivi un nome, un'azienda o un numero e premi Invio (o fai doppio clic): il tel
 
 <p>
   <img src="docs/rubrica.png" alt="Rubrica con i contatti Google" width="45%">
-  <img src="docs/ricerca.png" alt="Ricerca di un contatto" width="45%">
+  <img src="docs/ricerca.png" alt="Ricerca di un contatto con il tastierino aperto" width="53%">
 </p>
 <sub>Screenshot con contatti di esempio.</sub>
 
@@ -29,8 +29,8 @@ Se vuoi solo provarla senza compilare: `pip install -r requirements.txt` e poi `
 
 Al primo avvio si apre **Impostazioni**:
 
-- **IP telefono Snom**: per esempio `192.168.1.50`.
-- **Utente/Password web Snom**: quelli dell'interfaccia web del telefono. La password viene salvata nel Gestore credenziali di Windows, non in chiaro.
+- **Indirizzo IP**: per esempio `192.168.1.50`.
+- **Utente web / Password web**: quelli dell'interfaccia web del telefono. La password viene salvata nel Gestore credenziali di Windows, non in chiaro.
 - **Identità in uscita** (facoltativo): serve se il telefono ha più account SIP, per esempio `201@192.168.1.10`. Se lo lasci vuoto, il telefono usa l'identità predefinita.
 - **Prefisso da togliere**: `+39`. I numeri italiani della rubrica arrivano al centralino senza prefisso, gli altri `+` diventano `00`.
 - **Prefisso linea**: solo se FreePBX richiede uno `0` per uscire.

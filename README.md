@@ -6,10 +6,10 @@ A small Windows app to place calls from your PC through the IP phone on your des
 Type a name, a company or a number and press Enter (or double-click): the phone dials in speakerphone mode and you pick up the handset.
 
 <p>
-  <img src="docs/rubrica.png" alt="Phone book with Google Contacts" width="45%">
-  <img src="docs/ricerca.png" alt="Searching for a contact" width="45%">
+  <img src="docs/en-contacts.png" alt="Phone book with Google Contacts" width="45%">
+  <img src="docs/en-keypad.png" alt="Searching for a contact, with the keypad open" width="53%">
 </p>
-<sub>Screenshots with sample contacts. The user interface is currently in Italian.</sub>
+<sub>Screenshots with sample contacts.</sub>
 
 **Supported phones:** Snom, through its HTTP `command.htm` interface. Tested on a Snom 710 with FreePBX; other Snom models with the same interface should work but have not been tested.
 
@@ -27,17 +27,17 @@ To run it without building: `pip install -r requirements.txt`, then `python simp
 
 ## 2. Set up the phone
 
-On first start the **Impostazioni** (Settings) window opens:
+On first start the **Settings** window opens:
 
 | Field | Meaning |
 |---|---|
-| IP telefono Snom | the phone's IP address, e.g. `192.168.1.50` |
-| Utente / Password web Snom | the phone's web interface login. The password is stored in Windows Credential Manager, not in plain text |
-| Identità in uscita (optional) | outgoing identity if the phone has several SIP accounts, e.g. `201@192.168.1.10` |
-| Prefisso da togliere | country prefix stripped from numbers, default `+39` (Italy). Set your own, e.g. `+44`, or leave empty. Other `+` prefixes become `00` |
-| Prefisso linea (optional) | a prefix your PBX needs to get an outside line, e.g. `0` |
+| IP address | the phone's IP address, e.g. `192.168.1.50` |
+| Web user / Web password | the phone's web interface login. The password is stored in Windows Credential Manager, not in plain text |
+| Outgoing identity (optional) | outgoing identity if the phone has several SIP accounts, e.g. `201@192.168.1.10` |
+| Prefix to remove | country prefix stripped from numbers, default `+39` (Italy). Set your own, e.g. `+44`, or leave empty. Other `+` prefixes become `00` |
+| Line prefix (optional) | a prefix your PBX needs to get an outside line, e.g. `0` |
 
-Click **Prova telefono** to test. "Accesso negato" means wrong credentials; "non raggiungibile" means wrong IP or the phone does not accept HTTP/HTTPS.
+Click **Test phone**. "Access denied" means wrong credentials; "not reachable" means wrong IP or the phone does not accept HTTP/HTTPS.
 
 ## 3. Connect Google Contacts (once, about 10 minutes)
 
@@ -47,8 +47,8 @@ Click **Prova telefono** to test. "Accesso negato" means wrong credentials; "non
    - user type **External**, app name "SimpleDeskDial", your email;
    - under **Test users** add your Gmail address.
 4. **Credentials → Create credentials → OAuth client ID**, type **Desktop app**, then download the JSON.
-5. Rename it to `client_secret.json` and put it in `%APPDATA%\SimpleDeskDial\`. The **Apri cartella** button in Settings opens that folder.
-6. In the app press **Aggiorna contatti** (or F5). A browser opens: sign in and allow read-only access to your contacts. Google will show an "unverified app" warning; that is expected, because the app is your own. Click **Advanced → Go to SimpleDeskDial**.
+5. Rename it to `client_secret.json` and put it in `%APPDATA%\SimpleDeskDial\`. The **Open folder** button in Settings opens that folder.
+6. In the app press **Refresh contacts** (or F5). A browser opens: sign in and allow read-only access to your contacts. Google will show an "unverified app" warning; that is expected, because the app is your own. Click **Advanced → Go to SimpleDeskDial**.
 
 Contacts are cached locally, so search works offline. Press F5 after adding contacts in Google.
 
