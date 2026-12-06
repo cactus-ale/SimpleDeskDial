@@ -62,8 +62,13 @@ Nota: finché l'app OAuth resta in modalità "Test", Google può chiederti di ri
 | Doppio clic | chiama il contatto |
 | Esc | svuota la ricerca |
 | Ctrl+F | torna alla ricerca |
+| Ctrl+V | incolla un numero copiato da un sito o da una email: l'app tiene solo il numero (toglie "Tel.", trattini, "(0)" ecc.) |
+| F2 | mostra o nasconde il tastierino numerico (con il pulsante Incolla) |
 | F5 | aggiorna i contatti Google |
 | Riaggancia | chiude la chiamata sul telefono |
+
+Sotto i pulsanti l'app mostra sempre chi stai per chiamare e il numero esatto che comporrà il telefono.
+L'app è in italiano e in inglese: di base segue la lingua di Windows, e puoi cambiarla in **Impostazioni → Lingua**. Il tema chiaro o scuro segue quello di Windows.
 
 ## File
 

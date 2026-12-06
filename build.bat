@@ -8,7 +8,7 @@ python -m venv .venv || goto :err
 call .venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 pip install -r requirements.txt pyinstaller || goto :err
-pyinstaller --noconfirm --onefile --windowed --name SimpleDeskDial simpledeskdial.py || goto :err
+pyinstaller --noconfirm --onefile --windowed --collect-data sv_ttk --name SimpleDeskDial simpledeskdial.py || goto :err
 echo.
 echo Fatto: dist\SimpleDeskDial.exe
 pause
