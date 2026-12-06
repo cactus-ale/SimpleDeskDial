@@ -6,8 +6,8 @@ App Windows per chiamare dal PC con il telefono IP della scrivania, usando la ru
 Scrivi un nome, un'azienda o un numero e premi Invio (o fai doppio clic): il telefono compone in vivavoce, e tu alzi la cornetta.
 
 <p>
-  <img src="docs/rubrica.png" alt="Rubrica con i contatti Google" width="45%">
-  <img src="docs/ricerca.png" alt="Ricerca di un contatto con il tastierino aperto" width="53%">
+  <img src="docs/it-rubrica.png" alt="Rubrica con i contatti Google" width="45%">
+  <img src="docs/it-ricerca.png" alt="Ricerca di un contatto con il tastierino aperto" width="53%">
 </p>
 <sub>Screenshot con contatti di esempio.</sub>
 
