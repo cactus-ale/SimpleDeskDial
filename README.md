@@ -66,8 +66,13 @@ The app talks only to your phone and to Google. Your Google client secret, token
 | Double-click | call the contact |
 | Esc | clear the search |
 | Ctrl+F | back to the search box |
+| Ctrl+V | paste a number copied from a website or an email: the app keeps only the number (drops "Tel.", dashes, "(0)" and so on) |
+| F2 | show or hide the keypad (with a Paste button) |
 | F5 | refresh Google Contacts |
-| Riaggancia | hang up on the phone |
+| Hang up | end the call on the phone |
+
+Above the buttons the app always shows who you are about to call and the exact number the phone will dial.
+The app speaks English and Italian: by default it follows the Windows language, and you can change it in **Settings → Language**. The light or dark theme follows Windows.
 
 ## Files
 
