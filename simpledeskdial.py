@@ -30,7 +30,7 @@ try:
 except Exception:  # keyring non disponibile: password nel file di config
     keyring = None
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 APP_NAME = "SimpleDeskDial"
 KEYRING_SERVICE = "SimpleDeskDial-telefono"
 SCOPES = ["https://www.googleapis.com/auth/contacts.readonly"]
